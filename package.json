@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite dev",
     "dev:demo": "vite --config vite.demo.config.ts",
+    "build:app": "vite build --config vite.app.config.ts",
     "build:demo": "vite build --config vite.demo.config.ts",
     "test": "node --test tests/*.test.mjs",
     "build": "vite build",
@@ -75,6 +76,7 @@
     "zod": "^3.24.2"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
     "@eslint/js": "^9.32.0",
     "@lovable.dev/vite-tanstack-config": "2.7.0",
     "@types/node": "^22.16.5",

@@ -709,6 +709,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      open_restaurant: { Args: { details: Json }; Returns: string }
+      store_menu: { Args: { store_slug: string }; Returns: Json }
+      place_order: { Args: { store_slug: string; cart: Json; buyer: Json; expected: number }; Returns: string }
+      track_order: { Args: { store_slug: string; token: string }; Returns: Json }
       current_company_id: { Args: never; Returns: string }
       has_role: {
         Args: {
