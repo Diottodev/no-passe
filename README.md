@@ -1,134 +1,36 @@
 # Smart Food
 
-Sistema de gestão para restaurantes: pedidos, cardápio digital, KDS, entregas, clientes e financeiro no mesmo lugar.
+[Acessar o Smart Food](https://smart-food-diotto.vercel.app/) · [Testar com dados fictícios](https://smart-food-diotto.vercel.app/demo/pedidos)
 
-Aplicação full stack multi-tenant construída com TanStack Start, React 19, Supabase e Cloudflare Workers. O cardápio público funciona sem login e o painel interno acompanha a operação em tempo real.
+O restaurante publica um cardápio, recebe pedidos e informa o andamento ao cliente. O cliente escolhe a forma de pagamento na entrega. O aplicativo não processa cobranças online.
 
-## [Testar a demonstração](https://smart-food-diotto.vercel.app/)
+## Primeiros passos
 
-Acesse **Testar a cozinha** e abra um novo pedido. Selecione um cliente fictício, adicione os itens e envie para a cozinha. Busque pelo número da comanda para acompanhar o preparo. Ao concluir, confira o valor em **Resumo do turno**. Em **Cardápio**, desligar um item remove a opção das próximas comandas.
+1. Abra **Entrar** e selecione **Criar conta**. Cadastre o restaurante, o cardápio e as zonas de entrega.
+2. Use **Abrir cardápio público** no painel e compartilhe o endereço com os clientes.
+3. Acesse **Pedidos** para mover cada comanda até a entrega. O cliente consulta o andamento pelo link individual recebido no final do pedido.
 
-A demonstração usa dados fictícios e guarda as alterações na sessão da aba. **Reiniciar** restaura o cenário inicial. Não há cadastro, cobranças, envio de mensagens ou conexão ao banco. Relatórios históricos usam dados de exemplo.
+O ambiente publicado permite cadastro sem confirmação de e-mail. A recuperação por e-mail precisa de SMTP configurado. A tela Equipe lista os acessos existentes. Os dados da demonstração ficam separados das contas.
 
-Para rodar somente a demonstração com Node.js 22.12+ e sem arquivo de ambiente, execute
+## Desenvolvimento
 
-```sh
-npm ci
-npm run dev:demo
-npm test
-npm run build:demo
-```
+Use Node.js 22.12 ou posterior. Execute `npm ci` e configure `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` em `.env.local`. Utilize apenas a chave publicável no cliente.
 
-A compilação pública em `dist/demo/` inclui apenas a página inicial e as rotas de demonstração. Para publicar na Vercel, copie `demo-site/vercel.json` para essa pasta e envie somente o conteúdo da pasta. A regra de rotas permite abrir os links de cada tela diretamente.
+Em um projeto Supabase **novo e vazio**, execute `supabase/bootstrap.sql` uma única vez pelo editor SQL. Em uma instalação que já recebeu a migração de junho de 2026, aplique somente a migração incremental de dezembro após conferir o estado do banco e o backup. O histórico de maio contém uma reconstrução destrutiva de tabelas que não deve ser reaplicada.
 
-## Aplicação completa
-
-- **Cardápio digital público** por restaurante, com link próprio e checkout de pedido.
-- **Pedidos e KDS** com fila por status: recebido, preparo, pronto e entrega.
-- **Entregas** com entregadores, zonas, taxas e comissões.
-- **Financeiro** com vendas, taxas, despesas e fechamento.
-- **Clientes e reativação** com histórico, ticket e frequência.
-- **Relatórios** de produtos, horários de pico, ticket médio e produtividade.
-- **Painel master** para gestão de restaurantes e planos.
-- **Demo navegável** em `/demo`, sem autenticação.
-- **Onboarding, equipe, permissões e trial** por conta.
-
-## Stack
-
-| Camada | Tecnologia |
+| Comando | Função |
 | --- | --- |
-| Framework | TanStack Start + TanStack Router |
-| UI | React 19, Tailwind CSS v4, Radix UI, shadcn/ui |
-| Estado e dados | TanStack Query |
-| Banco e auth | Supabase (Postgres, Auth, RLS) |
-| Gráficos | Recharts |
-| Kanban | hello-pangea/dnd |
-| Build e deploy | Vite, Nitro, Cloudflare Workers |
+| `npm run dev` | Ambiente de desenvolvimento com TanStack Start |
+| `npm test` | Fluxo da cozinha e testes de isolamento e preços em PostgreSQL local |
+| `npm run build:app` | Cliente completo em `dist/app` |
+| `npm run build:demo` | Demonstração independente em `dist/demo` |
+| `npm run build` | Build alternativo com Nitro |
 
-## Rodando localmente
+## Publicação
 
-A aplicação completa exige Node.js 22.12+ e uma conta no Supabase.
+No Coolify, use o Dockerfile na raiz e a porta 80. Defina as duas variáveis públicas como argumentos de build. O Nginx serve as rotas do aplicativo e responde em `/health`. Na Vercel, publique o conteúdo de `dist/app` com `app-site/vercel.json`. Mantenha o Site URL do Supabase alinhado com o domínio em uso.
 
-```bash
-npm ci
-cp .env.example .env
-npm run dev
-```
-
-Preencha o `.env` com as credenciais do seu projeto Supabase:
-
-| Variável | Uso |
-| --- | --- |
-| `SUPABASE_URL` | URL do projeto, usada no servidor |
-| `SUPABASE_PUBLISHABLE_KEY` | Chave pública, usada no servidor |
-| `SUPABASE_SERVICE_ROLE_KEY` | Chave de serviço, somente no servidor |
-| `VITE_SUPABASE_URL` | URL exposta ao cliente |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` | Chave pública exposta ao cliente |
-| `VITE_SUPABASE_PROJECT_ID` | Identificador do projeto |
-
-> A `SUPABASE_SERVICE_ROLE_KEY` ignora RLS. Ela nunca deve ir para o cliente, para o Git ou para variáveis `VITE_*`.
-
-Depois de configurar o projeto, aplique as migrations:
-
-```bash
-npx supabase link --project-ref <project-ref>
-npx supabase db push
-```
-
-As migrations ficam em `supabase/migrations/` e criam o schema, as políticas de RLS e os dados de apoio.
-
-## Scripts
-
-| Comando | O que faz |
-| --- | --- |
-| `npm run dev` | Sobe o ambiente de desenvolvimento |
-| `npm run build` | Gera o build de produção em `.output/` |
-| `npm run preview` | Pré-visualiza o build |
-| `npm run lint` | Roda o ESLint |
-| `npm run format` | Formata com Prettier |
-
-## Rotas principais
-
-| Rota | Descrição |
-| --- | --- |
-| `/` | Landing page |
-| `/entrar` | Login e criação de conta |
-| `/demo` | Painel demonstrativo |
-| `/app/*` | Painel do restaurante |
-| `/master/*` | Administração da plataforma |
-| `/pedir/:slug` | Cardápio público |
-| `/pedir/:slug/status/:orderId` | Acompanhamento do pedido |
-
-## Estrutura
-
-```text
-src/
-  components/        componentes de layout e UI
-  hooks/             autenticação e utilitários de tela
-  integrations/      clientes Supabase (browser e servidor)
-  lib/               dados de demo, formatadores e utilitários
-  routes/            rotas TanStack Start
-supabase/
-  migrations/        schema, RLS e seeds
-```
-
-## Publicação da aplicação completa
-
-O build completo usa Nitro com destino Cloudflare Workers.
-
-```bash
-npm run build
-npx nitro deploy --prebuilt
-```
-
-É necessário autenticar no Cloudflare (`npx wrangler login`) e configurar as variáveis de ambiente no projeto de destino. O arquivo `wrangler.jsonc` contém a configuração base do Worker. Valide o banco e o acesso dos restaurantes antes de abrir cadastros.
-
-## Segurança
-
-- RLS habilitado nas tabelas por tenant.
-- Papéis de acesso separados entre usuário, equipe e master.
-- Chave de serviço restrita ao servidor.
-- `.env` fora do controle de versão; use `.env.example` como referência.
+As funções de pedido consultam preços, disponibilidade, adicionais e frete no banco. O acesso público é limitado ao cardápio, à criação de pedidos e à consulta por token. A primeira conta não recebe acesso administrativo global.
 
 ## Licença
 

@@ -1,0 +1,7 @@
+*
+!nginx.conf
+!app-site/
+!src/
+!tsconfig.json
+!package*.json
+!vite.app.config.ts
