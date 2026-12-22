@@ -1,42 +1,78 @@
-import { createFileRoute, Outlet, Link, useRouterState } from "@tanstack/react-router";
-import { DemoSidebar, demoGroups } from "@/components/DemoSidebar";
+import { createFileRoute, Navigate, Outlet, Link, useRouterState } from "@tanstack/react-router";
+import { DemoSidebar, MobileDemoNav } from "@/components/DemoSidebar";
+
+import { useState } from "react";
+import { RotateCcw } from "lucide-react";
+import { ShiftContext, useShiftState, useShift } from "@/hooks/useShift";
+import { demoCompany } from "@/lib/demoData";
+import { Brand } from "@/components/Brand";
+import {
+  Dialog,
+  DialogHeader,
+  DialogTitle,
+  DialogContent,
+  DialogDescription,
+} from "@/components/ui/dialog";
 
 export const Route = createFileRoute("/demo")({ component: Layout });
 
-function MobileDemoNav() {
-  const pathname = useRouterState({ select: (r) => r.location.pathname });
+function Layout() {
+  const state = useShiftState();
   return (
-    <nav className="flex gap-1 overflow-x-auto border-b bg-surface px-4 py-2 md:hidden">
-      {demoGroups.flatMap((g) => g.items).map((it) => {
-        const active = pathname === it.to;
-        return (
-          <Link
-            key={it.to}
-            to={it.to}
-            className={`shrink-0 rounded-md px-3 py-1.5 text-xs font-medium transition ${active ? "bg-sidebar-accent text-sidebar-accent-foreground" : "text-muted-foreground hover:bg-muted"}`}
-          >
-            {it.label}
-          </Link>
-        );
-      })}
-    </nav>
+    <ShiftContext.Provider value={state}>
+      <Service />
+    </ShiftContext.Provider>
   );
 }
 
-function Layout() {
+function Service() {
+  const pathname = useRouterState({ select: (r) => r.location.pathname });
+  const [confirm, setConfirm] = useState(false);
+  const { reset } = useShift();
+  if (pathname.replace(/\/$/, "") === "/demo") return <Navigate to="/demo/pedidos" replace />;
   return (
-    <div className="flex min-h-screen bg-surface">
+    <div className="service">
       <DemoSidebar />
-      <div className="flex-1 flex flex-col min-w-0">
-        <div className="flex items-center justify-between border-b bg-accent px-4 py-2 text-xs text-accent-foreground">
-          <span className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-            Demonstração com dados fictícios
-          </span>
-          <Link to="/entrar" className="font-medium underline underline-offset-2">Criar conta</Link>
-        </div>
+      <div className="min-w-0 flex-1">
+        <header className="service-header">
+          <Link to="/" aria-label="Smart Food · início" className="md:hidden">
+            <Brand />
+          </Link>
+          <b className="hidden md:block">{demoCompany.name}</b>
+          <small>Demonstração</small>
+          <button
+            type="button"
+            aria-label="Reiniciar demonstração"
+            onClick={() => setConfirm(true)}
+          >
+            <RotateCcw size={15} /> <span className="hidden sm:block">Reiniciar</span>
+          </button>
+          {!import.meta.env.VITE_DEMO_ONLY && <Link to="/entrar">Entrar</Link>}
+        </header>
         <MobileDemoNav />
-        <main className="flex-1 p-6 md:p-8 max-w-7xl w-full mx-auto"><Outlet /></main>
+        <main key={pathname} className="service-main">
+          <Outlet />
+        </main>
+        <Dialog open={confirm} onOpenChange={setConfirm}>
+          <DialogContent className="ticket-dialog">
+            <DialogHeader>
+              <DialogTitle>Reiniciar demonstração?</DialogTitle>
+              <DialogDescription>
+                Os pedidos e o cardápio desta aba voltarão ao estado inicial.
+              </DialogDescription>
+            </DialogHeader>
+            <button
+              className="sf-action"
+              onClick={() => {
+                reset();
+                setConfirm(false);
+              }}
+            >
+              Reiniciar turno
+            </button>
+            <button onClick={() => setConfirm(false)}>Continuar turno</button>
+          </DialogContent>
+        </Dialog>
       </div>
     </div>
   );

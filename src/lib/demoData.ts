@@ -27,60 +27,6 @@ export const demoCompany = {
   },
 };
 
-// Premium hardcoded KPIs for "vendável" demo
-export const demoKpisPremium = {
-  pedidosHoje: 47,
-  pedidosHojeDelta: 8,
-  pedidosSemana: 312,
-  pedidosMes: 1284,
-  receitaMes: 68400,
-  receitaMesDelta: 22,
-  ticketMedio: 53.30,
-  ticketMedioDelta: 4,
-  clientesAtivos: 287,
-  clientesAtivosDelta: 24,
-  taxaConversao: 0.18,
-  tempoMedioPreparo: 18,
-  entregadoresAtivos: 4,
-  entregadoresTotal: 6,
-  avaliacaoMedia: 4.7,
-  emPreparoAgora: 8,
-  alertasAi: 5,
-};
-
-export const demoDashboardAlerts = [
-  { tone: "red" as const, title: "4 pedidos novos aguardando preparo", desc: "Cozinha tem fila — atenção ao tempo de resposta" },
-  { tone: "amber" as const, title: "Terças 19h-21h: ocupação 40%", desc: "Padrão de baixa recorrente — criar promo happy-hour" },
-  { tone: "emerald" as const, title: "Recorde do dia! 47 pedidos às 18h", desc: "Acima da média diária (32) — operação rodando 100%" },
-  { tone: "sky" as const, title: "18 clientes inativos +30 dias", desc: "Reativar via WhatsApp pode gerar até R$ 2.500" },
-];
-
-export const demoTopProductsRich = [
-  { rank: 1, name: "Smash Burger Duplo", qty: 142, revenue: 4544 },
-  { rank: 2, name: "X-Bacon Artesanal", qty: 98, revenue: 2744 },
-  { rank: 3, name: "Batata Frita Rústica", qty: 168, revenue: 2688 },
-  { rank: 4, name: "Classic Burger", qty: 76, revenue: 1672 },
-  { rank: 5, name: "Milkshake 400ml", qty: 64, revenue: 1152 },
-];
-
-export const demoWeeklyRevenue = [
-  { day: "Seg", revenue: 8400 },
-  { day: "Ter", revenue: 7200 },
-  { day: "Qua", revenue: 8900 },
-  { day: "Qui", revenue: 9100 },
-  { day: "Sex", revenue: 12400 },
-  { day: "Sáb", revenue: 14200 },
-  { day: "Dom", revenue: 8200 },
-];
-
-export const demoCategoryDistribution = [
-  { name: "Hambúrgueres", value: 42 },
-  { name: "Pizzas", value: 22 },
-  { name: "Acompanhamentos", value: 18 },
-  { name: "Bebidas", value: 12 },
-  { name: "Sobremesas", value: 6 },
-];
-
 export const demoAIInsightsPremium = [
   {
     id: "ai1", title: "18 clientes inativos há +30 dias", priority: "ALTA" as const,
@@ -207,10 +153,12 @@ export const demoZones = [
 const firstNames = ["Ana", "Pedro", "Júlia", "Carlos", "Marina", "Lucas", "Camila", "Felipe", "Beatriz", "Rafael", "Sofia", "Mateus", "Larissa", "Gustavo", "Letícia", "Diego", "Isabela", "Thiago", "Manuela", "Bruno", "Helena", "André", "Carolina", "Ricardo", "Vitória", "Eduardo", "Fernanda", "Marcelo", "Patrícia", "Rodrigo"];
 const lastNames = ["Silva", "Santos", "Costa", "Oliveira", "Souza", "Lima", "Pereira", "Rocha", "Alves", "Mendes", "Rodrigues", "Ferreira", "Almeida", "Gomes", "Cardoso"];
 
+const sample = (n: number) => Math.abs(Math.sin(n * 12.9898 + 78.233) * 43758.5453) % 1;
+
 export const demoCustomers = Array.from({ length: 30 }).map((_, i) => {
   const name = `${firstNames[i % firstNames.length]} ${lastNames[i % lastNames.length]}`;
   const total_orders = Math.max(1, Math.round(Math.abs(Math.sin(i + 1) * 18) + (i % 7)));
-  const total_spent = Math.round(total_orders * (45 + Math.random() * 50) * 100) / 100;
+  const total_spent = Math.round(total_orders * (45 + sample(i) * 50) * 100) / 100;
   return {
     id: `cu${i + 1}`, name, phone: `(11) 9${String(1000 + i).slice(-4)}-${String(1000 + i * 7).slice(-4)}`,
     address: { line: `Rua ${lastNames[i % lastNames.length]}, ${100 + i}` },
@@ -234,20 +182,20 @@ export type DemoOrder = {
 
 function makeOrder(i: number, status: Status): DemoOrder {
   const c = demoCustomers[i % demoCustomers.length];
-  const itemsCount = 1 + (i % 4);
+  const itemsCount = 1 + (i % 3);
   const items = Array.from({ length: itemsCount }).map((_, k) => {
-    const it = demoItems[(i * 3 + k) % demoItems.length];
+    const it = demoItems[k === 0 ? 8 + (i % 8) : 16 + (i + k) % 7];
     const qty = 1 + (k % 2);
     return { name: it.name, qty, unit_price: it.price, total: it.price * qty };
   });
   const subtotal = items.reduce((s, x) => s + x.total, 0);
-  const type = TYPES[i % TYPES.length];
-  const delivery_fee = type === "delivery" ? 7 : 0;
+  const type = status === "saiu" ? "delivery" : TYPES[i % TYPES.length];
+  const delivery_fee = type === "delivery" ? demoCompany.delivery_fee : 0;
   const discount = i % 8 === 0 ? 5 : 0;
   const total = subtotal + delivery_fee - discount;
   const minutesAgo = status === "novo" ? (i % 15) + 1 : status === "preparo" ? 15 + (i % 20) : status === "pronto" ? 30 + (i % 15) : 45 + (i % 60);
   return {
-    id: `o${i + 1}`, number: 1000 + i,
+    id: `o${i + 1}`, number: 1048 - i,
     customer_name: c.name, customer_phone: c.phone,
     customer_address: type === "delivery" ? c.address : undefined,
     status, type, payment_method: PAYMENTS[i % PAYMENTS.length],
@@ -266,8 +214,8 @@ export const demoOrders: DemoOrder[] = STATUS_PLAN.map((s, i) => makeOrder(i, s)
 // 30-day sales aggregation
 export const demoLast30 = Array.from({ length: 30 }).map((_, i) => {
   const d = subDays(new Date(), 29 - i);
-  const orders = 18 + Math.round(Math.sin(i / 3) * 6 + Math.random() * 8);
-  const revenue = Math.round(orders * (55 + Math.random() * 25) * 100) / 100;
+  const orders = 18 + Math.round(Math.sin(i / 3) * 6 + sample(i) * 8);
+  const revenue = Math.round(orders * (55 + sample(i) * 25) * 100) / 100;
   return { date: format(d, "yyyy-MM-dd"), label: format(d, "dd/MM"), orders, revenue };
 });
 
@@ -275,7 +223,7 @@ export const demoLast30 = Array.from({ length: 30 }).map((_, i) => {
 export const demoHourly = Array.from({ length: 14 }).map((_, i) => {
   const h = i + 10; // 10h..23h
   const peak = (h >= 12 && h <= 14) || (h >= 19 && h <= 22);
-  const orders = peak ? 6 + Math.round(Math.random() * 8) : 1 + Math.round(Math.random() * 3);
+  const orders = peak ? 6 + Math.round(sample(i) * 8) : 1 + Math.round(sample(i) * 3);
   return { hour: `${h}h`, orders };
 });
 

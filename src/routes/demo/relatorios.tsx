@@ -1,7 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "@/components/PageHeader";
 import { Card } from "@/components/ui/card";
-import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis, CartesianGrid, Line, LineChart } from "recharts";
+import {
+  Bar,
+  BarChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Line,
+  LineChart,
+} from "recharts";
 import { demoLast30, demoTopItems, demoHourly } from "@/lib/demoData";
 import { brl } from "@/lib/format";
 
@@ -18,9 +28,16 @@ function Page() {
           <ResponsiveContainer>
             <LineChart data={demoLast30}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
-              <XAxis dataKey="label" /><YAxis />
+              <XAxis dataKey="label" />
+              <YAxis />
               <Tooltip formatter={(v: number) => brl(v)} />
-              <Line type="monotone" dataKey="revenue" stroke="var(--chart-1)" strokeWidth={2} dot={false} />
+              <Line
+                type="monotone"
+                dataKey="revenue"
+                stroke="var(--chart-1)"
+                strokeWidth={2}
+                dot={false}
+              />
             </LineChart>
           </ResponsiveContainer>
         </div>
@@ -33,7 +50,8 @@ function Page() {
             <ResponsiveContainer>
               <BarChart data={demoLast30}>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
-                <XAxis dataKey="label" /><YAxis />
+                <XAxis dataKey="label" />
+                <YAxis />
                 <Tooltip />
                 <Bar dataKey="orders" fill="var(--chart-2)" radius={[4, 4, 0, 0]} />
               </BarChart>
@@ -46,8 +64,18 @@ function Page() {
           <div className="space-y-2">
             {demoTopItems.map((t, i) => (
               <div key={t.name}>
-                <div className="flex justify-between text-sm"><span>{i + 1}. {t.name}</span><span className="font-semibold">{t.value}</span></div>
-                <div className="mt-1 h-2 rounded bg-muted overflow-hidden"><div className="h-full bg-primary" style={{ width: `${(t.value / demoTopItems[0].value) * 100}%` }} /></div>
+                <div className="flex justify-between text-sm">
+                  <span>
+                    {i + 1}. {t.name}
+                  </span>
+                  <span className="font-semibold">{t.value}</span>
+                </div>
+                <div className="mt-1 h-2 rounded bg-muted overflow-hidden">
+                  <div
+                    className="h-full bg-primary"
+                    style={{ width: `${(t.value / demoTopItems[0].value) * 100}%` }}
+                  />
+                </div>
               </div>
             ))}
           </div>
@@ -60,7 +88,8 @@ function Page() {
           <ResponsiveContainer>
             <BarChart data={demoHourly}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
-              <XAxis dataKey="hour" /><YAxis />
+              <XAxis dataKey="hour" />
+              <YAxis />
               <Tooltip />
               <Bar dataKey="orders" fill="var(--chart-3)" radius={[4, 4, 0, 0]} />
             </BarChart>
