@@ -4,7 +4,24 @@ Sistema de gestão para restaurantes: pedidos, cardápio digital, KDS, entregas,
 
 Aplicação full stack multi-tenant construída com TanStack Start, React 19, Supabase e Cloudflare Workers. O cardápio público funciona sem login e o painel interno acompanha a operação em tempo real.
 
-## O que tem
+## [Testar a demonstração](https://smart-food-diotto.vercel.app/)
+
+Acesse **Testar a cozinha** e abra um novo pedido. Selecione um cliente fictício, adicione os itens e envie para a cozinha. Busque pelo número da comanda para acompanhar o preparo. Ao concluir, confira o valor em **Resumo do turno**. Em **Cardápio**, desligar um item remove a opção das próximas comandas.
+
+A demonstração usa dados fictícios e guarda as alterações na sessão da aba. **Reiniciar** restaura o cenário inicial. Não há cadastro, cobranças, envio de mensagens ou conexão ao banco. Relatórios históricos usam dados de exemplo.
+
+Para rodar somente a demonstração com Node.js 22.12+ e sem arquivo de ambiente, execute
+
+```sh
+npm ci
+npm run dev:demo
+npm test
+npm run build:demo
+```
+
+A compilação pública em `dist/demo/` inclui apenas a página inicial e as rotas de demonstração. Para publicar na Vercel, copie `demo-site/vercel.json` para essa pasta e envie somente o conteúdo da pasta. A regra de rotas permite abrir os links de cada tela diretamente.
+
+## Aplicação completa
 
 - **Cardápio digital público** por restaurante, com link próprio e checkout de pedido.
 - **Pedidos e KDS** com fila por status: recebido, preparo, pronto e entrega.
@@ -30,10 +47,10 @@ Aplicação full stack multi-tenant construída com TanStack Start, React 19, Su
 
 ## Rodando localmente
 
-Requisitos: Node.js 20+ e uma conta no Supabase.
+A aplicação completa exige Node.js 22.12+ e uma conta no Supabase.
 
 ```bash
-npm install
+npm ci
 cp .env.example .env
 npm run dev
 ```
@@ -95,16 +112,16 @@ supabase/
   migrations/        schema, RLS e seeds
 ```
 
-## Deploy
+## Publicação da aplicação completa
 
-O build usa Nitro com destino Cloudflare Workers:
+O build completo usa Nitro com destino Cloudflare Workers.
 
 ```bash
 npm run build
 npx nitro deploy --prebuilt
 ```
 
-É necessário autenticar no Cloudflare (`npx wrangler login`) e configurar as variáveis de ambiente no projeto de destino. O arquivo `wrangler.jsonc` contém a configuração base do Worker.
+É necessário autenticar no Cloudflare (`npx wrangler login`) e configurar as variáveis de ambiente no projeto de destino. O arquivo `wrangler.jsonc` contém a configuração base do Worker. Valide o banco e o acesso dos restaurantes antes de abrir cadastros.
 
 ## Segurança
 
