@@ -9,69 +9,44 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TrocarSenhaRouteImport } from './routes/trocar-senha'
-import { Route as ResetSenhaRouteImport } from './routes/reset-senha'
-import { Route as MasterRouteImport } from './routes/master'
-import { Route as EsqueciSenhaRouteImport } from './routes/esqueci-senha'
-import { Route as EntrarRouteImport } from './routes/entrar'
-import { Route as DemoRouteImport } from './routes/demo'
-import { Route as AppRouteImport } from './routes/app'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as PedirSlugRouteImport } from './routes/pedir.$slug'
-import { Route as MasterPainelRouteImport } from './routes/master/painel'
-import { Route as MasterNovoRestauranteRouteImport } from './routes/master/novo-restaurante'
-import { Route as MasterListaRestaurantesRouteImport } from './routes/master/lista-restaurantes'
-import { Route as DemoRelatoriosRouteImport } from './routes/demo/relatorios'
-import { Route as DemoPedidosRouteImport } from './routes/demo/pedidos'
-import { Route as DemoFinanceiroRouteImport } from './routes/demo/financeiro'
-import { Route as DemoEquipeRouteImport } from './routes/demo/equipe'
-import { Route as DemoEntregasRouteImport } from './routes/demo/entregas'
-import { Route as DemoDashboardRouteImport } from './routes/demo/dashboard'
-import { Route as DemoConfiguracoesRouteImport } from './routes/demo/configuracoes'
-import { Route as DemoClientesRouteImport } from './routes/demo/clientes'
-import { Route as DemoCardapioRouteImport } from './routes/demo/cardapio'
-import { Route as DemoAiGrowthRouteImport } from './routes/demo/ai-growth'
-import { Route as AppRelatoriosRouteImport } from './routes/app/relatorios'
-import { Route as AppPedidosRouteImport } from './routes/app/pedidos'
-import { Route as AppOnboardingRouteImport } from './routes/app/onboarding'
-import { Route as AppFinanceiroRouteImport } from './routes/app/financeiro'
-import { Route as AppEquipeRouteImport } from './routes/app/equipe'
-import { Route as AppEntregasRouteImport } from './routes/app/entregas'
-import { Route as AppDashboardRouteImport } from './routes/app/dashboard'
-import { Route as AppConfiguracoesRouteImport } from './routes/app/configuracoes'
-import { Route as AppClientesRouteImport } from './routes/app/clientes'
-import { Route as AppCardapioRouteImport } from './routes/app/cardapio'
+import { Route as AppRouteImport } from './routes/app'
+import { Route as DemoRouteImport } from './routes/demo'
+import { Route as EntrarRouteImport } from './routes/entrar'
+import { Route as EsqueciSenhaRouteImport } from './routes/esqueci-senha'
+import { Route as MasterRouteImport } from './routes/master'
+import { Route as ResetSenhaRouteImport } from './routes/reset-senha'
+import { Route as TrocarSenhaRouteImport } from './routes/trocar-senha'
 import { Route as AppAiGrowthRouteImport } from './routes/app/ai-growth'
+import { Route as AppCardapioRouteImport } from './routes/app/cardapio'
+import { Route as AppClientesRouteImport } from './routes/app/clientes'
+import { Route as AppConfiguracoesRouteImport } from './routes/app/configuracoes'
+import { Route as AppDashboardRouteImport } from './routes/app/dashboard'
+import { Route as AppEntregasRouteImport } from './routes/app/entregas'
+import { Route as AppEquipeRouteImport } from './routes/app/equipe'
+import { Route as AppFinanceiroRouteImport } from './routes/app/financeiro'
+import { Route as AppOnboardingRouteImport } from './routes/app/onboarding'
+import { Route as AppPedidosRouteImport } from './routes/app/pedidos'
+import { Route as AppRelatoriosRouteImport } from './routes/app/relatorios'
+import { Route as DemoAiGrowthRouteImport } from './routes/demo/ai-growth'
+import { Route as DemoCardapioRouteImport } from './routes/demo/cardapio'
+import { Route as DemoClientesRouteImport } from './routes/demo/clientes'
+import { Route as DemoConfiguracoesRouteImport } from './routes/demo/configuracoes'
+import { Route as DemoDashboardRouteImport } from './routes/demo/dashboard'
+import { Route as DemoEntregasRouteImport } from './routes/demo/entregas'
+import { Route as DemoEquipeRouteImport } from './routes/demo/equipe'
+import { Route as DemoFinanceiroRouteImport } from './routes/demo/financeiro'
+import { Route as DemoPedidosRouteImport } from './routes/demo/pedidos'
+import { Route as DemoRelatoriosRouteImport } from './routes/demo/relatorios'
+import { Route as MasterListaRestaurantesRouteImport } from './routes/master/lista-restaurantes'
+import { Route as MasterNovoRestauranteRouteImport } from './routes/master/novo-restaurante'
+import { Route as MasterPainelRouteImport } from './routes/master/painel'
+import { Route as PedirSlugRouteImport } from './routes/pedir.$slug'
 import { Route as PedirSlugStatusOrderIdRouteImport } from './routes/pedir.$slug.status.$orderId'
 
-const TrocarSenhaRoute = TrocarSenhaRouteImport.update({
-  id: '/trocar-senha',
-  path: '/trocar-senha',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResetSenhaRoute = ResetSenhaRouteImport.update({
-  id: '/reset-senha',
-  path: '/reset-senha',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MasterRoute = MasterRouteImport.update({
-  id: '/master',
-  path: '/master',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EsqueciSenhaRoute = EsqueciSenhaRouteImport.update({
-  id: '/esqueci-senha',
-  path: '/esqueci-senha',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EntrarRoute = EntrarRouteImport.update({
-  id: '/entrar',
-  path: '/entrar',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DemoRoute = DemoRouteImport.update({
-  id: '/demo',
-  path: '/demo',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppRoute = AppRouteImport.update({
@@ -79,124 +54,39 @@ const AppRoute = AppRouteImport.update({
   path: '/app',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const DemoRoute = DemoRouteImport.update({
+  id: '/demo',
+  path: '/demo',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PedirSlugRoute = PedirSlugRouteImport.update({
-  id: '/pedir/$slug',
-  path: '/pedir/$slug',
+const EntrarRoute = EntrarRouteImport.update({
+  id: '/entrar',
+  path: '/entrar',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MasterPainelRoute = MasterPainelRouteImport.update({
-  id: '/painel',
-  path: '/painel',
-  getParentRoute: () => MasterRoute,
+const EsqueciSenhaRoute = EsqueciSenhaRouteImport.update({
+  id: '/esqueci-senha',
+  path: '/esqueci-senha',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const MasterNovoRestauranteRoute = MasterNovoRestauranteRouteImport.update({
-  id: '/novo-restaurante',
-  path: '/novo-restaurante',
-  getParentRoute: () => MasterRoute,
+const MasterRoute = MasterRouteImport.update({
+  id: '/master',
+  path: '/master',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const MasterListaRestaurantesRoute = MasterListaRestaurantesRouteImport.update({
-  id: '/lista-restaurantes',
-  path: '/lista-restaurantes',
-  getParentRoute: () => MasterRoute,
+const ResetSenhaRoute = ResetSenhaRouteImport.update({
+  id: '/reset-senha',
+  path: '/reset-senha',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const DemoRelatoriosRoute = DemoRelatoriosRouteImport.update({
-  id: '/relatorios',
-  path: '/relatorios',
-  getParentRoute: () => DemoRoute,
+const TrocarSenhaRoute = TrocarSenhaRouteImport.update({
+  id: '/trocar-senha',
+  path: '/trocar-senha',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const DemoPedidosRoute = DemoPedidosRouteImport.update({
-  id: '/pedidos',
-  path: '/pedidos',
-  getParentRoute: () => DemoRoute,
-} as any)
-const DemoFinanceiroRoute = DemoFinanceiroRouteImport.update({
-  id: '/financeiro',
-  path: '/financeiro',
-  getParentRoute: () => DemoRoute,
-} as any)
-const DemoEquipeRoute = DemoEquipeRouteImport.update({
-  id: '/equipe',
-  path: '/equipe',
-  getParentRoute: () => DemoRoute,
-} as any)
-const DemoEntregasRoute = DemoEntregasRouteImport.update({
-  id: '/entregas',
-  path: '/entregas',
-  getParentRoute: () => DemoRoute,
-} as any)
-const DemoDashboardRoute = DemoDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => DemoRoute,
-} as any)
-const DemoConfiguracoesRoute = DemoConfiguracoesRouteImport.update({
-  id: '/configuracoes',
-  path: '/configuracoes',
-  getParentRoute: () => DemoRoute,
-} as any)
-const DemoClientesRoute = DemoClientesRouteImport.update({
-  id: '/clientes',
-  path: '/clientes',
-  getParentRoute: () => DemoRoute,
-} as any)
-const DemoCardapioRoute = DemoCardapioRouteImport.update({
-  id: '/cardapio',
-  path: '/cardapio',
-  getParentRoute: () => DemoRoute,
-} as any)
-const DemoAiGrowthRoute = DemoAiGrowthRouteImport.update({
+const AppAiGrowthRoute = AppAiGrowthRouteImport.update({
   id: '/ai-growth',
   path: '/ai-growth',
-  getParentRoute: () => DemoRoute,
-} as any)
-const AppRelatoriosRoute = AppRelatoriosRouteImport.update({
-  id: '/relatorios',
-  path: '/relatorios',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppPedidosRoute = AppPedidosRouteImport.update({
-  id: '/pedidos',
-  path: '/pedidos',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppOnboardingRoute = AppOnboardingRouteImport.update({
-  id: '/onboarding',
-  path: '/onboarding',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppFinanceiroRoute = AppFinanceiroRouteImport.update({
-  id: '/financeiro',
-  path: '/financeiro',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppEquipeRoute = AppEquipeRouteImport.update({
-  id: '/equipe',
-  path: '/equipe',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppEntregasRoute = AppEntregasRouteImport.update({
-  id: '/entregas',
-  path: '/entregas',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppDashboardRoute = AppDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppConfiguracoesRoute = AppConfiguracoesRouteImport.update({
-  id: '/configuracoes',
-  path: '/configuracoes',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppClientesRoute = AppClientesRouteImport.update({
-  id: '/clientes',
-  path: '/clientes',
   getParentRoute: () => AppRoute,
 } as any)
 const AppCardapioRoute = AppCardapioRouteImport.update({
@@ -204,10 +94,120 @@ const AppCardapioRoute = AppCardapioRouteImport.update({
   path: '/cardapio',
   getParentRoute: () => AppRoute,
 } as any)
-const AppAiGrowthRoute = AppAiGrowthRouteImport.update({
+const AppClientesRoute = AppClientesRouteImport.update({
+  id: '/clientes',
+  path: '/clientes',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppConfiguracoesRoute = AppConfiguracoesRouteImport.update({
+  id: '/configuracoes',
+  path: '/configuracoes',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDashboardRoute = AppDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppEntregasRoute = AppEntregasRouteImport.update({
+  id: '/entregas',
+  path: '/entregas',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppEquipeRoute = AppEquipeRouteImport.update({
+  id: '/equipe',
+  path: '/equipe',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppFinanceiroRoute = AppFinanceiroRouteImport.update({
+  id: '/financeiro',
+  path: '/financeiro',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppOnboardingRoute = AppOnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPedidosRoute = AppPedidosRouteImport.update({
+  id: '/pedidos',
+  path: '/pedidos',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRelatoriosRoute = AppRelatoriosRouteImport.update({
+  id: '/relatorios',
+  path: '/relatorios',
+  getParentRoute: () => AppRoute,
+} as any)
+const DemoAiGrowthRoute = DemoAiGrowthRouteImport.update({
   id: '/ai-growth',
   path: '/ai-growth',
-  getParentRoute: () => AppRoute,
+  getParentRoute: () => DemoRoute,
+} as any)
+const DemoCardapioRoute = DemoCardapioRouteImport.update({
+  id: '/cardapio',
+  path: '/cardapio',
+  getParentRoute: () => DemoRoute,
+} as any)
+const DemoClientesRoute = DemoClientesRouteImport.update({
+  id: '/clientes',
+  path: '/clientes',
+  getParentRoute: () => DemoRoute,
+} as any)
+const DemoConfiguracoesRoute = DemoConfiguracoesRouteImport.update({
+  id: '/configuracoes',
+  path: '/configuracoes',
+  getParentRoute: () => DemoRoute,
+} as any)
+const DemoDashboardRoute = DemoDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => DemoRoute,
+} as any)
+const DemoEntregasRoute = DemoEntregasRouteImport.update({
+  id: '/entregas',
+  path: '/entregas',
+  getParentRoute: () => DemoRoute,
+} as any)
+const DemoEquipeRoute = DemoEquipeRouteImport.update({
+  id: '/equipe',
+  path: '/equipe',
+  getParentRoute: () => DemoRoute,
+} as any)
+const DemoFinanceiroRoute = DemoFinanceiroRouteImport.update({
+  id: '/financeiro',
+  path: '/financeiro',
+  getParentRoute: () => DemoRoute,
+} as any)
+const DemoPedidosRoute = DemoPedidosRouteImport.update({
+  id: '/pedidos',
+  path: '/pedidos',
+  getParentRoute: () => DemoRoute,
+} as any)
+const DemoRelatoriosRoute = DemoRelatoriosRouteImport.update({
+  id: '/relatorios',
+  path: '/relatorios',
+  getParentRoute: () => DemoRoute,
+} as any)
+const MasterListaRestaurantesRoute = MasterListaRestaurantesRouteImport.update({
+  id: '/lista-restaurantes',
+  path: '/lista-restaurantes',
+  getParentRoute: () => MasterRoute,
+} as any)
+const MasterNovoRestauranteRoute = MasterNovoRestauranteRouteImport.update({
+  id: '/novo-restaurante',
+  path: '/novo-restaurante',
+  getParentRoute: () => MasterRoute,
+} as any)
+const MasterPainelRoute = MasterPainelRouteImport.update({
+  id: '/painel',
+  path: '/painel',
+  getParentRoute: () => MasterRoute,
+} as any)
+const PedirSlugRoute = PedirSlugRouteImport.update({
+  id: '/pedir/$slug',
+  path: '/pedir/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const PedirSlugStatusOrderIdRoute = PedirSlugStatusOrderIdRouteImport.update({
   id: '/status/$orderId',
@@ -449,46 +449,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/trocar-senha': {
-      id: '/trocar-senha'
-      path: '/trocar-senha'
-      fullPath: '/trocar-senha'
-      preLoaderRoute: typeof TrocarSenhaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reset-senha': {
-      id: '/reset-senha'
-      path: '/reset-senha'
-      fullPath: '/reset-senha'
-      preLoaderRoute: typeof ResetSenhaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/master': {
-      id: '/master'
-      path: '/master'
-      fullPath: '/master'
-      preLoaderRoute: typeof MasterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/esqueci-senha': {
-      id: '/esqueci-senha'
-      path: '/esqueci-senha'
-      fullPath: '/esqueci-senha'
-      preLoaderRoute: typeof EsqueciSenhaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/entrar': {
-      id: '/entrar'
-      path: '/entrar'
-      fullPath: '/entrar'
-      preLoaderRoute: typeof EntrarRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/demo': {
-      id: '/demo'
-      path: '/demo'
-      fullPath: '/demo'
-      preLoaderRoute: typeof DemoRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/app': {
@@ -498,172 +463,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/demo': {
+      id: '/demo'
+      path: '/demo'
+      fullPath: '/demo'
+      preLoaderRoute: typeof DemoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/pedir/$slug': {
-      id: '/pedir/$slug'
-      path: '/pedir/$slug'
-      fullPath: '/pedir/$slug'
-      preLoaderRoute: typeof PedirSlugRouteImport
+    '/entrar': {
+      id: '/entrar'
+      path: '/entrar'
+      fullPath: '/entrar'
+      preLoaderRoute: typeof EntrarRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/master/painel': {
-      id: '/master/painel'
-      path: '/painel'
-      fullPath: '/master/painel'
-      preLoaderRoute: typeof MasterPainelRouteImport
-      parentRoute: typeof MasterRoute
+    '/esqueci-senha': {
+      id: '/esqueci-senha'
+      path: '/esqueci-senha'
+      fullPath: '/esqueci-senha'
+      preLoaderRoute: typeof EsqueciSenhaRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/master/novo-restaurante': {
-      id: '/master/novo-restaurante'
-      path: '/novo-restaurante'
-      fullPath: '/master/novo-restaurante'
-      preLoaderRoute: typeof MasterNovoRestauranteRouteImport
-      parentRoute: typeof MasterRoute
+    '/master': {
+      id: '/master'
+      path: '/master'
+      fullPath: '/master'
+      preLoaderRoute: typeof MasterRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/master/lista-restaurantes': {
-      id: '/master/lista-restaurantes'
-      path: '/lista-restaurantes'
-      fullPath: '/master/lista-restaurantes'
-      preLoaderRoute: typeof MasterListaRestaurantesRouteImport
-      parentRoute: typeof MasterRoute
+    '/reset-senha': {
+      id: '/reset-senha'
+      path: '/reset-senha'
+      fullPath: '/reset-senha'
+      preLoaderRoute: typeof ResetSenhaRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/demo/relatorios': {
-      id: '/demo/relatorios'
-      path: '/relatorios'
-      fullPath: '/demo/relatorios'
-      preLoaderRoute: typeof DemoRelatoriosRouteImport
-      parentRoute: typeof DemoRoute
+    '/trocar-senha': {
+      id: '/trocar-senha'
+      path: '/trocar-senha'
+      fullPath: '/trocar-senha'
+      preLoaderRoute: typeof TrocarSenhaRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/demo/pedidos': {
-      id: '/demo/pedidos'
-      path: '/pedidos'
-      fullPath: '/demo/pedidos'
-      preLoaderRoute: typeof DemoPedidosRouteImport
-      parentRoute: typeof DemoRoute
-    }
-    '/demo/financeiro': {
-      id: '/demo/financeiro'
-      path: '/financeiro'
-      fullPath: '/demo/financeiro'
-      preLoaderRoute: typeof DemoFinanceiroRouteImport
-      parentRoute: typeof DemoRoute
-    }
-    '/demo/equipe': {
-      id: '/demo/equipe'
-      path: '/equipe'
-      fullPath: '/demo/equipe'
-      preLoaderRoute: typeof DemoEquipeRouteImport
-      parentRoute: typeof DemoRoute
-    }
-    '/demo/entregas': {
-      id: '/demo/entregas'
-      path: '/entregas'
-      fullPath: '/demo/entregas'
-      preLoaderRoute: typeof DemoEntregasRouteImport
-      parentRoute: typeof DemoRoute
-    }
-    '/demo/dashboard': {
-      id: '/demo/dashboard'
-      path: '/dashboard'
-      fullPath: '/demo/dashboard'
-      preLoaderRoute: typeof DemoDashboardRouteImport
-      parentRoute: typeof DemoRoute
-    }
-    '/demo/configuracoes': {
-      id: '/demo/configuracoes'
-      path: '/configuracoes'
-      fullPath: '/demo/configuracoes'
-      preLoaderRoute: typeof DemoConfiguracoesRouteImport
-      parentRoute: typeof DemoRoute
-    }
-    '/demo/clientes': {
-      id: '/demo/clientes'
-      path: '/clientes'
-      fullPath: '/demo/clientes'
-      preLoaderRoute: typeof DemoClientesRouteImport
-      parentRoute: typeof DemoRoute
-    }
-    '/demo/cardapio': {
-      id: '/demo/cardapio'
-      path: '/cardapio'
-      fullPath: '/demo/cardapio'
-      preLoaderRoute: typeof DemoCardapioRouteImport
-      parentRoute: typeof DemoRoute
-    }
-    '/demo/ai-growth': {
-      id: '/demo/ai-growth'
+    '/app/ai-growth': {
+      id: '/app/ai-growth'
       path: '/ai-growth'
-      fullPath: '/demo/ai-growth'
-      preLoaderRoute: typeof DemoAiGrowthRouteImport
-      parentRoute: typeof DemoRoute
-    }
-    '/app/relatorios': {
-      id: '/app/relatorios'
-      path: '/relatorios'
-      fullPath: '/app/relatorios'
-      preLoaderRoute: typeof AppRelatoriosRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/pedidos': {
-      id: '/app/pedidos'
-      path: '/pedidos'
-      fullPath: '/app/pedidos'
-      preLoaderRoute: typeof AppPedidosRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/onboarding': {
-      id: '/app/onboarding'
-      path: '/onboarding'
-      fullPath: '/app/onboarding'
-      preLoaderRoute: typeof AppOnboardingRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/financeiro': {
-      id: '/app/financeiro'
-      path: '/financeiro'
-      fullPath: '/app/financeiro'
-      preLoaderRoute: typeof AppFinanceiroRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/equipe': {
-      id: '/app/equipe'
-      path: '/equipe'
-      fullPath: '/app/equipe'
-      preLoaderRoute: typeof AppEquipeRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/entregas': {
-      id: '/app/entregas'
-      path: '/entregas'
-      fullPath: '/app/entregas'
-      preLoaderRoute: typeof AppEntregasRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/dashboard': {
-      id: '/app/dashboard'
-      path: '/dashboard'
-      fullPath: '/app/dashboard'
-      preLoaderRoute: typeof AppDashboardRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/configuracoes': {
-      id: '/app/configuracoes'
-      path: '/configuracoes'
-      fullPath: '/app/configuracoes'
-      preLoaderRoute: typeof AppConfiguracoesRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/clientes': {
-      id: '/app/clientes'
-      path: '/clientes'
-      fullPath: '/app/clientes'
-      preLoaderRoute: typeof AppClientesRouteImport
+      fullPath: '/app/ai-growth'
+      preLoaderRoute: typeof AppAiGrowthRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/cardapio': {
@@ -673,12 +519,166 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCardapioRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/ai-growth': {
-      id: '/app/ai-growth'
-      path: '/ai-growth'
-      fullPath: '/app/ai-growth'
-      preLoaderRoute: typeof AppAiGrowthRouteImport
+    '/app/clientes': {
+      id: '/app/clientes'
+      path: '/clientes'
+      fullPath: '/app/clientes'
+      preLoaderRoute: typeof AppClientesRouteImport
       parentRoute: typeof AppRoute
+    }
+    '/app/configuracoes': {
+      id: '/app/configuracoes'
+      path: '/configuracoes'
+      fullPath: '/app/configuracoes'
+      preLoaderRoute: typeof AppConfiguracoesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/dashboard': {
+      id: '/app/dashboard'
+      path: '/dashboard'
+      fullPath: '/app/dashboard'
+      preLoaderRoute: typeof AppDashboardRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/entregas': {
+      id: '/app/entregas'
+      path: '/entregas'
+      fullPath: '/app/entregas'
+      preLoaderRoute: typeof AppEntregasRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/equipe': {
+      id: '/app/equipe'
+      path: '/equipe'
+      fullPath: '/app/equipe'
+      preLoaderRoute: typeof AppEquipeRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/financeiro': {
+      id: '/app/financeiro'
+      path: '/financeiro'
+      fullPath: '/app/financeiro'
+      preLoaderRoute: typeof AppFinanceiroRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/onboarding': {
+      id: '/app/onboarding'
+      path: '/onboarding'
+      fullPath: '/app/onboarding'
+      preLoaderRoute: typeof AppOnboardingRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/pedidos': {
+      id: '/app/pedidos'
+      path: '/pedidos'
+      fullPath: '/app/pedidos'
+      preLoaderRoute: typeof AppPedidosRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/relatorios': {
+      id: '/app/relatorios'
+      path: '/relatorios'
+      fullPath: '/app/relatorios'
+      preLoaderRoute: typeof AppRelatoriosRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/demo/ai-growth': {
+      id: '/demo/ai-growth'
+      path: '/ai-growth'
+      fullPath: '/demo/ai-growth'
+      preLoaderRoute: typeof DemoAiGrowthRouteImport
+      parentRoute: typeof DemoRoute
+    }
+    '/demo/cardapio': {
+      id: '/demo/cardapio'
+      path: '/cardapio'
+      fullPath: '/demo/cardapio'
+      preLoaderRoute: typeof DemoCardapioRouteImport
+      parentRoute: typeof DemoRoute
+    }
+    '/demo/clientes': {
+      id: '/demo/clientes'
+      path: '/clientes'
+      fullPath: '/demo/clientes'
+      preLoaderRoute: typeof DemoClientesRouteImport
+      parentRoute: typeof DemoRoute
+    }
+    '/demo/configuracoes': {
+      id: '/demo/configuracoes'
+      path: '/configuracoes'
+      fullPath: '/demo/configuracoes'
+      preLoaderRoute: typeof DemoConfiguracoesRouteImport
+      parentRoute: typeof DemoRoute
+    }
+    '/demo/dashboard': {
+      id: '/demo/dashboard'
+      path: '/dashboard'
+      fullPath: '/demo/dashboard'
+      preLoaderRoute: typeof DemoDashboardRouteImport
+      parentRoute: typeof DemoRoute
+    }
+    '/demo/entregas': {
+      id: '/demo/entregas'
+      path: '/entregas'
+      fullPath: '/demo/entregas'
+      preLoaderRoute: typeof DemoEntregasRouteImport
+      parentRoute: typeof DemoRoute
+    }
+    '/demo/equipe': {
+      id: '/demo/equipe'
+      path: '/equipe'
+      fullPath: '/demo/equipe'
+      preLoaderRoute: typeof DemoEquipeRouteImport
+      parentRoute: typeof DemoRoute
+    }
+    '/demo/financeiro': {
+      id: '/demo/financeiro'
+      path: '/financeiro'
+      fullPath: '/demo/financeiro'
+      preLoaderRoute: typeof DemoFinanceiroRouteImport
+      parentRoute: typeof DemoRoute
+    }
+    '/demo/pedidos': {
+      id: '/demo/pedidos'
+      path: '/pedidos'
+      fullPath: '/demo/pedidos'
+      preLoaderRoute: typeof DemoPedidosRouteImport
+      parentRoute: typeof DemoRoute
+    }
+    '/demo/relatorios': {
+      id: '/demo/relatorios'
+      path: '/relatorios'
+      fullPath: '/demo/relatorios'
+      preLoaderRoute: typeof DemoRelatoriosRouteImport
+      parentRoute: typeof DemoRoute
+    }
+    '/master/lista-restaurantes': {
+      id: '/master/lista-restaurantes'
+      path: '/lista-restaurantes'
+      fullPath: '/master/lista-restaurantes'
+      preLoaderRoute: typeof MasterListaRestaurantesRouteImport
+      parentRoute: typeof MasterRoute
+    }
+    '/master/novo-restaurante': {
+      id: '/master/novo-restaurante'
+      path: '/novo-restaurante'
+      fullPath: '/master/novo-restaurante'
+      preLoaderRoute: typeof MasterNovoRestauranteRouteImport
+      parentRoute: typeof MasterRoute
+    }
+    '/master/painel': {
+      id: '/master/painel'
+      path: '/painel'
+      fullPath: '/master/painel'
+      preLoaderRoute: typeof MasterPainelRouteImport
+      parentRoute: typeof MasterRoute
+    }
+    '/pedir/$slug': {
+      id: '/pedir/$slug'
+      path: '/pedir/$slug'
+      fullPath: '/pedir/$slug'
+      preLoaderRoute: typeof PedirSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/pedir/$slug/status/$orderId': {
       id: '/pedir/$slug/status/$orderId'
