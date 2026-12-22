@@ -37,7 +37,9 @@ function Pedidos() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("order")
-        .select("id,customer_name,status,total,created_at,type,notes,order_item(qty,name)")
+        .select(
+          "id,customer_name,customer_phone,customer_address,payment_method,status,total,created_at,type,notes,order_item(qty,name,extras,notes)",
+        )
         .eq("company_id", companyId!)
         .order("created_at", { ascending: false })
         .limit(200);
@@ -128,9 +130,28 @@ function Pedidos() {
                                 {o.order_item.map((item, index) => (
                                   <li key={index}>
                                     {item.qty}× {item.name}
+                                    {Array.isArray(item.extras) &&
+                                      item.extras.map((extra, i) => (
+                                        <div key={i} className="text-xs">
+                                          + {String((extra as { name: string })?.name ?? "")}
+                                        </div>
+                                      ))}
+                                    {item.notes && <em className="block text-xs">{item.notes}</em>}
                                   </li>
                                 ))}
                               </ul>
+                              <div className="mb-2 text-xs break-words">
+                                <div>
+                                  #{o.id.slice(0, 8).toUpperCase()} · {o.payment_method}
+                                </div>
+                                <a
+                                  className="underline"
+                                  href={"tel:" + o.customer_phone.replace(/\D/g, "")}
+                                >
+                                  {o.customer_phone}
+                                </a>
+                                <p>{(o.customer_address as { line?: string } | null)?.line}</p>
+                              </div>
                               {o.notes && (
                                 <p className="mb-2 break-words text-primary">{o.notes}</p>
                               )}

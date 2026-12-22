@@ -1,8 +1,9 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 
-export type AppRole = "super_admin" | "admin" | "garcom" | "cozinha" | "entregador" | "caixa" | "demo";
+export type AppRole =
+  "super_admin" | "admin" | "garcom" | "cozinha" | "entregador" | "caixa" | "demo";
 
 export type CompanyMembership = {
   company_id: string;
@@ -28,6 +29,7 @@ type AuthCtx = {
   companyId: string | null;
   isSuperAdmin: boolean;
   loading: boolean;
+  contextError: boolean;
   refresh: () => Promise<void>;
   signOut: () => Promise<void>;
 };
@@ -40,36 +42,48 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isSuperAdmin, setIsSuperAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
 
-  const loadContext = async (u: User) => {
-    // Membership
-    const { data: cu } = await supabase
+  const [contextError, setContextError] = useState(false);
+  const generation = useRef(0);
+  const activeUser = useRef<string | null>(null);
+  const loadContext = async (u: User, id = ++generation.current) => {
+    const { data: cu, error } = await supabase
       .from("company_user")
-      .select("company_id, role, ativo, company:company(id,name,slug,cor_primaria,status,plano,trial_ate,valor_mensal)")
+      .select(
+        "company_id, role, ativo, company:company(id,name,slug,cor_primaria,status,plano,trial_ate,valor_mensal)",
+      )
       .eq("user_id", u.id)
       .eq("ativo", true)
       .order("created_at", { ascending: true })
       .limit(1)
       .maybeSingle();
+    const admin = await supabase.rpc("is_super_admin");
+    if (id !== generation.current) return;
     setMembership((cu as unknown as CompanyMembership) ?? null);
-
-    // Super admin: email present in app_config.super_admin_emails
-    const { data: cfg } = await supabase.from("app_config").select("super_admin_emails").maybeSingle();
-    const emails = (cfg?.super_admin_emails as string[] | null) ?? [];
-    setIsSuperAdmin(!!u.email && emails.map((e) => e.toLowerCase()).includes(u.email.toLowerCase()));
+    setIsSuperAdmin(admin.data === true);
+    setContextError(!!error || !!admin.error);
+    setLoading(false);
   };
 
   useEffect(() => {
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => {
+    const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
       setSession(s);
-      if (s?.user) setTimeout(() => loadContext(s.user), 0);
-      else { setMembership(null); setIsSuperAdmin(false); }
+      if (s?.user && s.user.id === activeUser.current && event !== "USER_UPDATED") return;
+      const id = ++generation.current;
+      activeUser.current = s?.user.id ?? null;
+      setMembership(null);
+      setIsSuperAdmin(false);
+      setContextError(false);
+      setLoading(!!s);
+      if (s?.user)
+        setTimeout(() => {
+          if (id === generation.current) void loadContext(s.user, id);
+        }, 0);
     });
-    supabase.auth.getSession().then(async ({ data }) => {
-      setSession(data.session);
-      if (data.session?.user) await loadContext(data.session.user);
-      setLoading(false);
-    });
-    return () => sub.subscription.unsubscribe();
+    return () => {
+      generation.current++;
+      activeUser.current = null;
+      sub.subscription.unsubscribe();
+    };
   }, []);
 
   return (
@@ -82,8 +96,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         companyId: membership?.company_id ?? null,
         isSuperAdmin,
         loading,
-        refresh: async () => { if (session?.user) await loadContext(session.user); },
-        signOut: async () => { await supabase.auth.signOut(); },
+        contextError,
+        refresh: async () => {
+          if (session?.user) await loadContext(session.user);
+        },
+        signOut: async () => {
+          await supabase.auth.signOut();
+        },
       }}
     >
       {children}

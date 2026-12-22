@@ -6,8 +6,21 @@ import { TrialBanner } from "@/components/TrialBanner";
 export const Route = createFileRoute("/app")({ component: Layout });
 
 function Layout() {
-  const { loading, session, membership } = useAuth();
+  const { contextError, refresh, signOut, loading, session, membership } = useAuth();
   const pathname = useRouterState({ select: (r) => r.location.pathname });
+  if (contextError)
+    return (
+      <div role="alert" className="p-10 text-center">
+        Não foi possível consultar seu restaurante.{" "}
+        <button className="underline" onClick={() => refresh()}>
+          Tentar novamente
+        </button>{" "}
+        ·{" "}
+        <button className="underline" onClick={() => signOut()}>
+          Sair
+        </button>
+      </div>
+    );
   if (loading)
     return (
       <div className="flex min-h-screen items-center justify-center text-muted-foreground">
@@ -17,6 +30,13 @@ function Layout() {
   if (!session) return <Navigate to="/entrar" />;
   // No company yet? force onboarding
   if (!membership && pathname !== "/app/onboarding") return <Navigate to="/app/onboarding" />;
+  if (membership && pathname === "/app/onboarding") return <Navigate to="/app/dashboard" />;
+  if (!membership)
+    return (
+      <main className="min-h-screen bg-surface px-4 py-10">
+        <Outlet />
+      </main>
+    );
   // Suspended -> only configuracoes allowed
   if (membership?.company?.status === "suspended" && !pathname.startsWith("/app/configuracoes")) {
     return <Navigate to="/app/configuracoes" />;
