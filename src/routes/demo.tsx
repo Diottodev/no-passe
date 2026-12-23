@@ -35,11 +35,11 @@ function Service() {
       <DemoSidebar />
       <div className="min-w-0 flex-1">
         <header className="service-header">
-          <Link to="/" aria-label="Smart Food · início" className="md:hidden">
+          <Link to="/" aria-label="PuxaComanda · início" className="md:hidden">
             <Brand />
           </Link>
           <b className="hidden md:block">{demoCompany.name}</b>
-          <small>Demonstração</small>
+          <small>Demo<span className="hidden sm:inline">nstração</span></small>
           <button
             type="button"
             aria-label="Reiniciar demonstração"

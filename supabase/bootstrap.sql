@@ -1,4 +1,4 @@
--- Smart Food, fresh install only
+-- PuxaComanda, fresh install only
 begin;
 do $$ begin if to_regclass('public.company') is not null or to_regclass('public.app_config') is not null or exists(select from auth.users) then raise exception 'Database not empty'; end if; end $$;
 -- ============ TYPES ============
@@ -15,7 +15,7 @@ LANGUAGE plpgsql AS $$ BEGIN NEW.updated_at = now(); RETURN NEW; END; $$;
 CREATE TABLE public.app_config (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   singleton boolean NOT NULL DEFAULT true UNIQUE,
-  app_name text DEFAULT 'FoodControl AI',
+  app_name text DEFAULT 'PuxaComanda',
   super_admin_emails text[] NOT NULL DEFAULT '{}',
   system_settings jsonb DEFAULT '{}'::jsonb,
   created_at timestamptz NOT NULL DEFAULT now(),
@@ -392,7 +392,7 @@ USING (
 REVOKE EXECUTE ON FUNCTION public.set_updated_at() FROM anon, authenticated, public;
 REVOKE EXECUTE ON FUNCTION public.handle_new_user() FROM anon, authenticated, public;
 
--- Incremental update for an existing Smart Food schema. Keep all restaurant data.
+-- Incremental update for an existing PuxaComanda schema. Keep all restaurant data.
 
 
 

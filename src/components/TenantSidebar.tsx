@@ -1,6 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
   LayoutDashboard,
+  ReceiptText,
   ClipboardList,
   UtensilsCrossed,
   Truck,
@@ -50,17 +51,15 @@ export function TenantSidebar({ companyName }: { companyName?: string }) {
     <aside className="hidden md:flex w-60 shrink-0 flex-col bg-sidebar text-sidebar-foreground">
       <div className="border-b border-sidebar-border px-5 py-4">
         <div className="text-[10px] uppercase tracking-[0.18em] text-sidebar-foreground/40">
-          Smart Food
+          PuxaComanda
         </div>
         <div className="mt-2 flex items-center gap-2.5">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded bg-primary text-[10px] font-semibold text-primary-foreground">
-            SF
-          </span>
+          <ReceiptText aria-hidden="true" className="h-7 w-7 shrink-0 text-sidebar-foreground" />
           <div className="min-w-0">
             <div className="text-[10px] uppercase tracking-wider text-sidebar-foreground/50">
               Restaurante
             </div>
-            <div className="truncate text-sm font-semibold">{companyName ?? "Smart Food"}</div>
+            <div className="truncate text-sm font-semibold">{companyName ?? "PuxaComanda"}</div>
           </div>
         </div>
       </div>

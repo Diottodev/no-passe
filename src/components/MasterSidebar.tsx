@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { LayoutDashboard, Building2, PlusCircle, LogOut, ShieldCheck } from "lucide-react";
+import { LayoutDashboard, Building2, PlusCircle, LogOut, ShieldCheck, ReceiptText } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 
@@ -19,8 +19,8 @@ export function MasterSidebar() {
           <ShieldCheck className="h-3.5 w-3.5" /> Super Admin
         </div>
         <div className="mt-2 flex items-center gap-2.5">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded bg-primary text-[10px] font-semibold text-primary-foreground">SF</span>
-          <span className="font-display text-lg leading-none">Smart Food</span>
+          <ReceiptText aria-hidden="true" className="h-7 w-7 shrink-0 text-sidebar-foreground" />
+          <span className="font-display text-lg leading-none">PuxaComanda</span>
         </div>
       </div>
       <nav className="flex-1 space-y-0.5 p-2">

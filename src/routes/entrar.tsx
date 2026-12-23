@@ -1,3 +1,4 @@
+import { Brand } from "@/components/Brand";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -9,7 +10,7 @@ import { Card } from "@/components/ui/card";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/entrar")({
-  head: () => ({ meta: [{ title: "Entrar — Smart Food" }] }),
+  head: () => ({ meta: [{ title: "Entrar — PuxaComanda" }] }),
   component: Entrar,
 });
 
@@ -65,10 +66,7 @@ function Entrar() {
     <div className="flex min-h-screen items-center justify-center bg-surface px-4">
       <div className="w-full max-w-md">
         <Link to="/" className="mb-6 flex items-center justify-center gap-2 font-display text-lg">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded bg-primary text-[10px] font-semibold text-primary-foreground">
-            SF
-          </span>
-          Smart Food
+          <Brand />
         </Link>
         <Card className="p-6">
           {confirm && (

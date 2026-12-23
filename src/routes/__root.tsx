@@ -62,21 +62,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Smart Food — gestão para restaurantes" },
+      { title: "PuxaComanda — Cardápio e pedidos" },
       {
         name: "description",
         content:
-          "Pedidos, cardápio, KDS, entregas e caixa no mesmo lugar. Um sistema para acompanhar o serviço em tempo real.",
+          "Publique o cardápio do restaurante e acompanhe cada comanda do preparo à entrega.",
       },
-      { property: "og:title", content: "Smart Food — gestão para restaurantes" },
-      { name: "twitter:title", content: "Smart Food — gestão para restaurantes" },
+      { property: "og:title", content: "PuxaComanda — Cardápio e pedidos" },
+      { name: "twitter:title", content: "PuxaComanda — Cardápio e pedidos" },
       {
         property: "og:description",
-        content: "Pedidos, cardápio, KDS, entregas e caixa no mesmo lugar.",
+        content: "Publique o cardápio do restaurante e acompanhe cada comanda do preparo à entrega.",
       },
       {
         name: "twitter:description",
-        content: "Pedidos, cardápio, KDS, entregas e caixa no mesmo lugar.",
+        content: "Publique o cardápio do restaurante e acompanhe cada comanda do preparo à entrega.",
       },
       { name: "twitter:card", content: "summary" },
       { property: "og:type", content: "website" },

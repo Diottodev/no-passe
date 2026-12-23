@@ -1,6 +1,6 @@
-# Smart Food
+# PuxaComanda
 
-[Acessar o Smart Food](https://smart-food-diotto.vercel.app/) · [Testar com dados fictícios](https://smart-food-diotto.vercel.app/demo/pedidos)
+[Acessar o PuxaComanda](https://puxacomanda.vercel.app/) · [Testar com dados fictícios](https://puxacomanda.vercel.app/demo/pedidos)
 
 O restaurante publica um cardápio, recebe pedidos e informa o andamento ao cliente. O cliente escolhe a forma de pagamento na entrega. O aplicativo não processa cobranças online.
 

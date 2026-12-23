@@ -8,7 +8,7 @@ import { Card } from "@/components/ui/card";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/reset-senha")({
-  head: () => ({ meta: [{ title: "Definir nova senha — Smart Food" }] }),
+  head: () => ({ meta: [{ title: "Definir nova senha — PuxaComanda" }] }),
   component: Page,
 });
 

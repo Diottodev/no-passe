@@ -1,4 +1,4 @@
-/* Smart Food • papel, tinta e sinalização de cozinha */
+/* PuxaComanda • papel, tinta e sinalização de cozinha */
 :root {
   --ink: #22251e;
   --paper: #faf6ea;
@@ -69,13 +69,14 @@
   color: var(--tomato);
 }
 .sf-brand {
-  font: 800 36px/0.95 var(--display);
+  font: 800 34px/1 var(--display);
   letter-spacing: -0.04em;
   display: inline-flex;
   align-items: center;
 }
 .sf-brand svg {
-  width: 1.17em;
+  width: 1em;
+  flex-shrink: 0;
   margin-right: 0.18em;
   color: var(--tomato);
 }
@@ -231,8 +232,8 @@
   padding: 24px 14px 14px;
 }
 .service-sidebar .sf-brand {
-  padding: 0 10px;
-  font-size: 32px;
+  padding: 0 4px;
+  font-size: 25px;
 }
 .service-sidebar .sf-brand svg,
 .service-sidebar .sf-brand span {
@@ -575,6 +576,9 @@
   letter-spacing: 0;
 }
 @media (max-width: 1020px) {
+  .service-sidebar .sf-brand {
+    font-size: 22px;
+  }
   .service-sidebar {
     width: 185px;
     padding-inline: 8px;
@@ -600,7 +604,7 @@
     padding: 16px 5vw;
   }
   .sf-brand {
-    font-size: 29px;
+    font-size: clamp(22px, 6.4vw, 29px);
   }
   .sf-cover nav a:not(:last-child),
   .sf-cover footer > span,
@@ -638,7 +642,7 @@
     padding: 14px 4vw;
   }
   .service-header .sf-brand {
-    font-size: 25px;
+    font-size: clamp(19px, 5vw, 25px);
   }
   .service-header small {
     font-size: 10px;
@@ -719,6 +723,17 @@
   }
   .service-main:has(.ticket-board) {
     padding-bottom: 112px;
+  }
+}
+@media (max-width: 420px) {
+  .service-header .sf-brand svg {
+    display: none;
+  }
+  .service-header {
+    gap: 8px;
+  }
+  .sf-cover nav a:last-child {
+    padding: 9px 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

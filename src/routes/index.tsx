@@ -21,8 +21,8 @@ function Landing() {
       <header>
         <Brand />
         <nav aria-label="Navegação principal">
-          <Link to="/demo/cardapio">{demo ? "Cardápio" : "Ver exemplo"}</Link>
-          <Link to="/demo/dashboard">{demo ? "Resumo do turno" : "Explorar demonstração"}</Link>
+          <Link to="/demo/cardapio">{demo ? "Cardápio" : "Ver cardápio"}</Link>
+          <Link to="/demo/dashboard">{demo ? "Resumo do turno" : "Simular um turno"}</Link>
           <Link to={demo ? "/demo/pedidos" : "/entrar"}>
             {demo ? "Abrir painel" : "Entrar"} <ArrowUpRight size={17} />
           </Link>
@@ -31,7 +31,7 @@ function Landing() {
       <div className="sf-poster">
         <div className="sf-copy">
           <p className="sf-kicker">
-            <span className="checker" /> Gestão de restaurantes
+            <span className="checker" /> Cardápio e pedidos
           </p>
           <h1>
             Do balcão
@@ -40,7 +40,7 @@ function Landing() {
           <p>
             {demo
               ? "Abra um turno de teste e veja como a fila, o cardápio e as vendas mudam a cada pedido."
-              : "Compartilhe o link do cardápio. Os pedidos chegam à cozinha com os adicionais, o endereço e a forma de pagamento."}
+              : "O cliente pede pelo link do cardápio. A cozinha recebe a comanda com os itens e adicionais, e o cliente acompanha o preparo pelo celular."}
           </p>
           <Link className="sf-action" to={demo ? "/demo/pedidos" : "/entrar"}>
             {demo ? "Testar a cozinha" : "Acessar meu restaurante"} <ArrowRight size={21} />
@@ -49,7 +49,7 @@ function Landing() {
             {demo ? (
               "Sem cadastro · Dados fictícios"
             ) : (
-              <Link to="/demo/pedidos">Testar com pedidos de exemplo ↗</Link>
+              <Link to="/demo/pedidos">Testar a fila sem criar conta ↗</Link>
             )}
           </small>
         </div>
