@@ -28,6 +28,7 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), tailwind()],
     resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
     define: {
+      "import.meta.env.VITE_PORTFOLIO_URL": JSON.stringify(process.env.VITE_PORTFOLIO_URL || ""),
       "import.meta.env.VITE_STATIC_APP": "true",
       "import.meta.env.VITE_DEMO_ONLY": "false",
       "import.meta.env.VITE_SUPABASE_URL": JSON.stringify(url),

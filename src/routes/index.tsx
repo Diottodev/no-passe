@@ -15,6 +15,7 @@ const steps = [
 
 function Landing() {
   const demo = import.meta.env.VITE_DEMO_ONLY;
+  const portfolio = import.meta.env.VITE_PORTFOLIO_URL || "https://diottodev.github.io/nrdev/";
   const [step, setStep] = useState(0);
   return (
     <main className="sf-cover">
@@ -78,7 +79,7 @@ function Landing() {
       <footer>
         <Brand />
         <span>{demo ? "DEMONSTRAÇÃO INTERATIVA" : "CARDÁPIO E PEDIDOS"}</span>
-        <a href="https://diottodev.github.io/nrdev/#trabalhos">Nicolas Renz ↗</a>
+        <a href={portfolio + "#trabalhos"}>Nicolas Renz ↗</a>
       </footer>
     </main>
   );

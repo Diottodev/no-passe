@@ -5,6 +5,7 @@ RUN npm ci --no-audit --no-fund
 COPY src/ src/
 COPY app-site/ app-site/
 COPY tsconfig.json vite.app.config.ts ./
+ARG VITE_PORTFOLIO_URL=https://nicodiotto.work/
 ARG VITE_SUPABASE_URL
 ARG VITE_SUPABASE_PUBLISHABLE_KEY
 RUN npm run build:app
