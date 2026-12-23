@@ -12,7 +12,7 @@ export function Brand() {
       >
         <path d="M3 5h34M7 5v30l6.5-4 6.5 4 6.5-4 6.5 4V5M14 13h12m-12 7h8" />
       </svg>
-      Puxa<span>Comanda</span>
+      No<span className="ml-[0.18em]">Passe</span>
     </span>
   );
 }

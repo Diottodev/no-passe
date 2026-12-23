@@ -41,7 +41,7 @@ function Landing() {
           <p>
             {demo
               ? "Abra um turno de teste e veja como a fila, o cardápio e as vendas mudam a cada pedido."
-              : "O cliente pede pelo link do cardápio. A cozinha recebe a comanda com os itens e adicionais, e o cliente acompanha o preparo pelo celular."}
+              : "O cliente pede pelo celular. A comanda entra na fila da cozinha e a equipe atualiza cada etapa, do preparo à entrega."}
           </p>
           <Link className="sf-action" to={demo ? "/demo/pedidos" : "/entrar"}>
             {demo ? "Testar a cozinha" : "Acessar meu restaurante"} <ArrowRight size={21} />

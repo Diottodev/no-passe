@@ -1,6 +1,6 @@
-# PuxaComanda
+# No Passe
 
-[Acessar o PuxaComanda](https://puxacomanda.vercel.app/) · [Testar com dados fictícios](https://puxacomanda.vercel.app/demo/pedidos)
+[Abrir No Passe](https://no-passe-diotto.vercel.app/) · [Testar com dados fictícios](https://no-passe-diotto.vercel.app/demo/pedidos)
 
 O restaurante publica um cardápio, recebe pedidos e informa o andamento ao cliente. O cliente escolhe a forma de pagamento na entrega. O aplicativo não processa cobranças online.
 

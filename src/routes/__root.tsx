@@ -62,14 +62,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "PuxaComanda — Cardápio e pedidos" },
+      { title: "No Passe — Cardápio e pedidos" },
       {
         name: "description",
         content:
           "Publique o cardápio do restaurante e acompanhe cada comanda do preparo à entrega.",
       },
-      { property: "og:title", content: "PuxaComanda — Cardápio e pedidos" },
-      { name: "twitter:title", content: "PuxaComanda — Cardápio e pedidos" },
+      { property: "og:title", content: "No Passe — Cardápio e pedidos" },
+      { name: "twitter:title", content: "No Passe — Cardápio e pedidos" },
       {
         property: "og:description",
         content: "Publique o cardápio do restaurante e acompanhe cada comanda do preparo à entrega.",

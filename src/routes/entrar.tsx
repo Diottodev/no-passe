@@ -10,7 +10,7 @@ import { Card } from "@/components/ui/card";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/entrar")({
-  head: () => ({ meta: [{ title: "Entrar — PuxaComanda" }] }),
+  head: () => ({ meta: [{ title: "Entrar — No Passe" }] }),
   component: Entrar,
 });
 

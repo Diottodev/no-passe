@@ -35,7 +35,7 @@ function Service() {
       <DemoSidebar />
       <div className="min-w-0 flex-1">
         <header className="service-header">
-          <Link to="/" aria-label="PuxaComanda · início" className="md:hidden">
+          <Link to="/" aria-label="No Passe · início" className="md:hidden">
             <Brand />
           </Link>
           <b className="hidden md:block">{demoCompany.name}</b>

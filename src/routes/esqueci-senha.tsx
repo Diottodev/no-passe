@@ -8,7 +8,7 @@ import { Card } from "@/components/ui/card";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/esqueci-senha")({
-  head: () => ({ meta: [{ title: "Esqueci minha senha — PuxaComanda" }] }),
+  head: () => ({ meta: [{ title: "Esqueci minha senha — No Passe" }] }),
   component: Page,
 });
 

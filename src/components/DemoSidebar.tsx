@@ -45,7 +45,7 @@ export function DemoSidebar() {
   const pathname = useRouterState({ select: (r) => r.location.pathname });
   return (
     <aside className="service-sidebar">
-      <Link to="/" aria-label="PuxaComanda · início">
+      <Link to="/" aria-label="No Passe · início">
         <Brand />
       </Link>
       <nav aria-label="Seções do restaurante">

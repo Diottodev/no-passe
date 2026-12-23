@@ -20,7 +20,7 @@ export function MasterSidebar() {
         </div>
         <div className="mt-2 flex items-center gap-2.5">
           <ReceiptText aria-hidden="true" className="h-7 w-7 shrink-0 text-sidebar-foreground" />
-          <span className="font-display text-lg leading-none">PuxaComanda</span>
+          <span className="font-display text-lg leading-none">No Passe</span>
         </div>
       </div>
       <nav className="flex-1 space-y-0.5 p-2">
